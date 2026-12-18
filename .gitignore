@@ -1,0 +1,6 @@
+__pycache__/
+~$*.xlsx
+.~lock.*
+__MACOSX/
+.DS_Store
+._*

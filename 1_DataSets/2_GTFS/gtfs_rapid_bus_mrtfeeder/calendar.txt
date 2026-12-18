@@ -1,0 +1,3 @@
+service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date
+26103001,1,1,1,1,1,0,0,20261218,20270115
+26103003,0,0,0,0,1,1,1,20261219,20270110
