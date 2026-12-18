@@ -21,6 +21,10 @@ Outputs (written to 5_ProcessedData/2_UsefulData/):
   4. station_gap.csv        — every MRT/LRT station with its feeder count,
                               nearest Rapid KL bus stop, and a gap flag.
                               Documents WHY Kwasa Damansara was chosen.
+  5. ridership_summary.csv  — annual mean daily ridership for the two MRT
+                              lines that serve Kwasa Damansara
+                              (rail_mrt_kajang, rail_mrt_pjy). Blank daily
+                              cells are skipped, never treated as zero.
 
 Usage:
     python3 process_data.py
@@ -350,6 +354,43 @@ def build_station_gap():
 
 
 # --------------------------------------------------------------------------
+# Output 5 — MRT line ridership summary
+# --------------------------------------------------------------------------
+RIDERSHIP_LINES = ["rail_mrt_kajang", "rail_mrt_pjy"]
+
+
+def build_ridership_summary():
+    """
+    Annual mean daily ridership for the two MRT lines serving Kwasa Damansara.
+
+    ridership_headline.csv is one row per calendar day; many early cells are
+    blank (a line did not exist yet) and must be skipped rather than counted
+    as zero. This uses the Python standard library only.
+    """
+    by_line_year = defaultdict(lambda: defaultdict(list))
+    for row in read_csv(DATASETS / "1_RiderShip" / "ridership_headline.csv"):
+        year = row["date"][:4]
+        for line in RIDERSHIP_LINES:
+            value = (row.get(line) or "").strip()
+            if not value:
+                continue                      # blank = not operating / no data
+            try:
+                by_line_year[line][year].append(float(value))
+            except ValueError:
+                continue
+    rows = []
+    for line in RIDERSHIP_LINES:
+        for year in sorted(by_line_year[line]):
+            values = by_line_year[line][year]
+            rows.append([year, line, len(values), round(sum(values) / len(values), 1)])
+    return write_csv(
+        OUT_DIR / "ridership_summary.csv",
+        ["year", "line", "days_with_data", "mean_daily_ridership"],
+        rows,
+    )
+
+
+# --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
 def main():
@@ -359,6 +400,7 @@ def main():
         ("population_target.csv", build_population),
         ("feeder_benchmark.csv", build_feeder_benchmark),
         ("station_gap.csv", build_station_gap),
+        ("ridership_summary.csv", build_ridership_summary),
     ]
     for filename, func in outputs:
         count = func()
