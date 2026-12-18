@@ -1,0 +1,14 @@
+year,line,days_with_data,mean_daily_ridership
+2019,rail_mrt_kajang,365,175213.2
+2020,rail_mrt_kajang,366,90623.9
+2021,rail_mrt_kajang,365,53624.7
+2022,rail_mrt_kajang,365,124241.7
+2023,rail_mrt_kajang,365,182195.9
+2024,rail_mrt_kajang,366,230931.7
+2025,rail_mrt_kajang,365,254075.4
+2026,rail_mrt_kajang,334,264913.6
+2022,rail_mrt_pjy,199,20842.1
+2023,rail_mrt_pjy,365,80974.9
+2024,rail_mrt_pjy,366,131492.1
+2025,rail_mrt_pjy,365,152520.7
+2026,rail_mrt_pjy,334,163557.6
